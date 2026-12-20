@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Экзамен — УГНТУ 09.03.03 (все 35 билетов)</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #656d76;
+      --border: #d0d7de;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --code-bg: #f6f8fa;
+      --ok-bg: #dafbe1;
+      --ok-text: #116329;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0; }
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246, 248, 250, 0.94);
+      backdrop-filter: blur(6px);
+      padding: 12px 0;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    input[type="search"] {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      background: var(--card);
+      color: var(--text);
+    }
+    input[type="search"]:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      gap: 6px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 4px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .nav-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .ticket {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      scroll-margin-top: 165px;
+    }
+    .ticket-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .ticket-head h2 { margin: 0; font-size: 20px; }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    h3 { margin: 16px 0 8px; font-size: 16px; color: var(--accent); }
+    p { margin: 6px 0 10px; white-space: pre-line; }
+    .code-wrap { position: relative; margin: 8px 0 12px; }
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.45;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .io-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 8px 0;
+    }
+    @media (max-width: 640px) { .io-box { grid-template-columns: 1fr; } }
+    .label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .empty { text-align: center; color: var(--muted); padding: 32px; display: none; }
+    .top-link { font-size: 13px; color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header id="top">
+      <h1>Программирование и прототипирование ИТ-решений</h1>
+      <p class="sub">УГНТУ · 09.03.03 Прикладная информатика · 1-й семестр · Простые и проверенные ответы на билеты № 01–35 (Python 3.10+)</p>
+    </header>
+
+    <div class="controls">
+      <div class="search-row">
+        <input id="search" type="search" placeholder="Поиск по номеру билета, теме или коду (например: 14, словарь, скидка, match)..." />
+      </div>
+      <div id="nav" class="nav-grid"></div>
+    </div>
+
+    <main id="list"></main>
+    <div id="empty" class="empty">Ничего не найдено. Попробуй другой запрос.</div>
+  </div>
+
+  <script>
+    const esc = (s) => String(s).replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+
+    function codeBlock(code) {
+      return `<div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Копировать</button>
+        <pre><code>${esc(code)}</code></pre>
+      </div>`;
+    }
+
+    function copyCode(btn) {
+      const text = btn.nextElementSibling.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Скопировано!";
+        setTimeout(() => btn.textContent = old, 1200);
+      });
+    }
+
+    function render(tickets) {
+      const nav = document.getElementById("nav");
+      const list = document.getElementById("list");
+      nav.innerHTML = tickets.map(t => {
+        const pad = String(t.num).padStart(2, "0");
+        return `<a class="nav-btn" href="#ticket-${pad}">№ ${pad}</a>`;
+      }).join("");
+
+      list.innerHTML = tickets.map(t => {
+        const pad = String(t.num).padStart(2, "0");
+        return `<section class="ticket" id="ticket-${pad}" data-text="${esc((t.num + ' ' + t.title + ' ' + t.t1_q + ' ' + t.t1_a + ' ' + t.t3_title + ' ' + t.t4_title).toLowerCase())}">
+          <div class="ticket-head">
+            <h2>${esc(t.title)}</h2>
+            <span class="badge">Проверено в Python</span>
+          </div>
+
+          <h3>1. Теория · 20 баллов</h3>
+          <p><strong>Вопрос:</strong> ${esc(t.t1_q)}</p>
+          <p>${esc(t.t1_a)}</p>
+          <div class="label">Пример</div>
+          ${codeBlock(t.t1_ex)}
+
+          <h3>2. Анализ кода · 20 баллов</h3>
+          ${codeBlock(t.t2_code)}
+          <div class="label">Точный вывод программы</div>
+          <pre><code>${esc(t.t2_out)}</code></pre>
+          <div class="label" style="margin-top:8px;">Объяснение по шагам</div>
+          <p>${esc(t.t2_exp)}</p>
+
+          <h3>3. ${esc(t.t3_title)} · 25 баллов</h3>
+          <p>${esc(t.t3_q)}</p>
+          ${codeBlock(t.t3_code)}
+          <div class="io-box">
+            <div><div class="label">Пример ввода</div><pre><code>${esc(t.t3_in)}</code></pre></div>
+            <div><div class="label">Пример вывода</div><pre><code>${esc(t.t3_out)}</code></pre></div>
+          </div>
+
+          <h3>4. ${esc(t.t4_title)} · 35 баллов</h3>
+          <p>${esc(t.t4_q)}</p>
+          ${codeBlock(t.t4_code)}
+          <div class="label">Пример вывода для данного словаря</div>
+          <pre><code>${esc(t.t4_out)}</code></pre>
+
+          <p style="margin-top:14px;"><a class="top-link" href="#top">↑ К выбору билета</a></p>
+        </section>`;
+      }).join("");
+    }
+
+    Promise.all([
+      fetch("tickets-01-18.json").then(r => r.json()),
+      fetch("tickets-19-35.json").then(r => r.json())
+    ]).then(([part1, part2]) => {
+      render([...part1, ...part2]);
+      const search = document.getElementById("search");
+      const empty = document.getElementById("empty");
+      search.addEventListener("input", () => {
+        const q = search.value.trim().toLowerCase();
+        let visible = 0;
+        document.querySelectorAll(".ticket").forEach(el => {
+          const match = !q || el.dataset.text.includes(q);
+          el.style.display = match ? "" : "none";
+          if (match) visible++;
+        });
+        empty.style.display = visible ? "none" : "block";
+      });
+    });
+  </script>
+</body>
+</html>
