@@ -14,6 +14,8 @@
       --accent: #0969da;
       --accent-soft: #ddf4ff;
       --code-bg: #f6f8fa;
+      --exp-bg: #f0f7ff;
+      --exp-border: #b6d8ff;
       --ok-bg: #dafbe1;
       --ok-text: #116329;
     }
@@ -23,7 +25,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.58;
     }
     .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
     header {
@@ -100,7 +102,7 @@
       background: var(--ok-bg);
       color: var(--ok-text);
     }
-    h3 { margin: 16px 0 8px; font-size: 16px; color: var(--accent); }
+    h3 { margin: 18px 0 8px; font-size: 16px; color: var(--accent); }
     p { margin: 6px 0 10px; white-space: pre-line; }
     .code-wrap { position: relative; margin: 8px 0 12px; }
     pre {
@@ -113,6 +115,21 @@
       font-size: 13px;
       line-height: 1.45;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .exp-box {
+      background: var(--exp-bg);
+      border: 1px solid var(--exp-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 8px 0 12px;
+      font-size: 14px;
+      white-space: pre-line;
+    }
+    .exp-title {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 13px;
+      margin-bottom: 4px;
     }
     .copy-btn {
       position: absolute;
@@ -169,6 +186,14 @@
       </div>`;
     }
 
+    function expBlock(title, text) {
+      if (!text) return "";
+      return `<div class="exp-box">
+        <div class="exp-title">${esc(title)}</div>
+        <div>${esc(text)}</div>
+      </div>`;
+    }
+
     function copyCode(btn) {
       const text = btn.nextElementSibling.innerText;
       navigator.clipboard.writeText(text).then(() => {
@@ -204,12 +229,12 @@
           ${codeBlock(t.t2_code)}
           <div class="label">Точный вывод программы</div>
           <pre><code>${esc(t.t2_out)}</code></pre>
-          <div class="label" style="margin-top:8px;">Объяснение по шагам</div>
-          <p>${esc(t.t2_exp)}</p>
+          ${expBlock("Объяснение по шагам", t.t2_exp)}
 
           <h3>3. ${esc(t.t3_title)} · 25 баллов</h3>
           <p>${esc(t.t3_q)}</p>
           ${codeBlock(t.t3_code)}
+          ${expBlock("Объяснение кода (простыми словами)", t.t3_exp)}
           <div class="io-box">
             <div><div class="label">Пример ввода</div><pre><code>${esc(t.t3_in)}</code></pre></div>
             <div><div class="label">Пример вывода</div><pre><code>${esc(t.t3_out)}</code></pre></div>
@@ -218,6 +243,7 @@
           <h3>4. ${esc(t.t4_title)} · 35 баллов</h3>
           <p>${esc(t.t4_q)}</p>
           ${codeBlock(t.t4_code)}
+          ${expBlock("Объяснение кода (простыми словами)", t.t4_exp)}
           <div class="label">Пример вывода для данного словаря</div>
           <pre><code>${esc(t.t4_out)}</code></pre>
 
